@@ -20,6 +20,15 @@ import { workerAdminMessages } from '@/features/workers/messages';
 import type { BaseStaticMessage, StaticMessage } from './en';
 
 export const baseJapanese = {
+  'Target preview': '対象ノードのプレビュー',
+  'Snapshot only. Targets are checked again at execution. SSH connections are not tested.': '実行時に再度照合します。SSH 接続はテストしません。',
+  'Could not load the target preview.': '対象ノードのプレビューを読み込めませんでした。',
+  'Targets depend on runtime values or a child workflow.': '対象は実行時の値または子ワークフローによって決まります。',
+  '{selected} of {total} matched nodes in scope': '一致した {total} 件中 {selected} 件が対象',
+  'Unknown nodes. This step will fail before dispatch.': '不明なノードがあります。配信前にステップが失敗します。',
+  'This step cannot run. Check the targets and the 1,000 node limit.': '実行できません。対象と上限の 1,000 件を確認してください。',
+  'No selected nodes match this step. It will be skipped.': '選択したノードに一致しないため、このステップはスキップされます。',
+  'Excluded': '除外',
   'Edit project': 'プロジェクトを編集',
   'Edit the project label in YAML for this workflow.': 'このワークフローの YAML でプロジェクトラベルを編集してください。',
   'Project': 'プロジェクト',

@@ -40,6 +40,7 @@ import React from 'react';
 import { components, RuntimeProfileStatus } from '../../../../api/v1/schema';
 import { DAGParamsFields, useDAGParamsForm } from './DAGParamsForm';
 import { SlotDatesPreview } from './SlotDatesPreview';
+import { NodeTargetPreview } from './NodeTargetPreview';
 import TargetNodesField from './TargetNodesField';
 import type { StartRequest } from './startRequest';
 import { I18nText } from '@/i18n/I18nText';
@@ -735,12 +736,21 @@ function StartDAGModal({
           >
             <div className="space-y-4">
               {canTargetNodes && !nodeRequired && visible && (
-                <TargetNodesField
-                  value={targetNodes}
-                  onChange={setTargetNodes}
-                  disabled={submitting}
-                  local={remoteNode === 'local'}
-                />
+                <>
+                  <TargetNodesField
+                    value={targetNodes}
+                    onChange={setTargetNodes}
+                    disabled={submitting}
+                    local={remoteNode === 'local'}
+                  />
+                  {fileName && remoteNode === 'local' && (
+                    <NodeTargetPreview
+                      fileName={fileName}
+                      form={paramsForm}
+                      selected={targetNodes}
+                    />
+                  )}
+                </>
               )}
               {(paramsReadOnly || runIdReadOnly) && (
                 <div className="rounded-md border border-warning/30 bg-warning-muted p-3">

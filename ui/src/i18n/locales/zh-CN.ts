@@ -20,6 +20,15 @@ import { workerAdminMessages } from '@/features/workers/messages';
 import type { BaseStaticMessage, StaticMessage } from './en';
 
 export const baseChinese = {
+  'Target preview': '目标节点预览',
+  'Snapshot only. Targets are checked again at execution. SSH connections are not tested.': '预览基于当前库存，执行时会重新匹配。此处不测试 SSH 连通性。',
+  'Could not load the target preview.': '无法加载目标节点预览。',
+  'Targets depend on runtime values or a child workflow.': '目标取决于运行时的值或子工作流。',
+  '{selected} of {total} matched nodes in scope': '匹配 {total} 个，本次范围内 {selected} 个',
+  'Unknown nodes. This step will fail before dispatch.': '存在未知节点，此步骤会在派发前失败。',
+  'This step cannot run. Check the targets and the 1,000 node limit.': '该步骤无法运行。请检查节点是否可用且不超过 1,000 个。',
+  'No selected nodes match this step. It will be skipped.': '选中的节点都不符合此步骤的条件，将跳过该步骤。',
+  'Excluded': '已排除',
   'Edit project': '修改项目',
   'Edit the project label in YAML for this workflow.': '请在此工作流的 YAML 中修改项目标签。',
   'Project': '项目',
