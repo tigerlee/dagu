@@ -1,6 +1,7 @@
 // Copyright The Dagu Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { projectName } from '@/lib/projects';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -1262,7 +1263,7 @@ function DAGsContent() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <DAGListHeader onRefresh={refreshList} />
+      <DAGListHeader onRefresh={refreshList} project={projectName(searchLabels)} />
       {filtersReady && data ? (
         <>
           <DAGErrors

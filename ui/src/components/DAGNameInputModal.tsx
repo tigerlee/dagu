@@ -35,6 +35,7 @@ export interface DAGNameInputModalProps {
   externalError?: string | null;
   /** What to know before submitting; mounted while the modal is open, and may render nothing */
   notice?: ReactNode;
+  fields?: ReactNode;
 }
 
 /**
@@ -50,6 +51,7 @@ export function DAGNameInputModal({
   isLoading = false,
   externalError = null,
   notice,
+  fields,
 }: DAGNameInputModalProps) {
   const { ts } = useI18n();
   const [name, setName] = useState(initialValue);
@@ -168,6 +170,7 @@ export function DAGNameInputModal({
                 />
               </I18nProps>
             </div>
+            {fields}
             {currentError && (
               <div className="text-destructive text-sm px-4">
                 {currentError}

@@ -187,6 +187,7 @@ var remoteNodeOperationAccess = map[string]remoteNodeAccess{
 	"ClearDAGBrowserCache":                 remoteNodeAccessExecute,
 	"EnqueueDAGDAGRun":                     remoteNodeAccessExecute,
 	"ExecuteDAG":                           remoteNodeAccessExecute,
+	"PreviewNodeTargets":                   remoteNodeAccessDenied,
 	"PreviewExecuteDAG":                    remoteNodeAccessExecute,
 	"ExecuteDAGSync":                       remoteNodeAccessExecute,
 	"StopAllDAGRuns":                       remoteNodeAccessExecute,
