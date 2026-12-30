@@ -19,6 +19,12 @@ import { nodeTestMessages, workerNodeMessages } from '@/pages/nodes/messages';
 import { workerAdminMessages } from '@/features/workers/messages';
 
 export const baseEnglish = {
+  'Edit project': 'Edit project',
+  'Edit the project label in YAML for this workflow.': 'Edit the project label in YAML for this workflow.',
+  'Project': 'Project',
+  'All projects': 'All projects',
+  'Unassigned': 'Unassigned',
+  'Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens.': 'Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens.',
   'Plan & features': 'Plan & features',
   'Manage plan & features': 'Manage plan & features',
   'Checking license…': 'Checking license…',

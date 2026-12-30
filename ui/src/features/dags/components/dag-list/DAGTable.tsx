@@ -1,6 +1,8 @@
 // Copyright The Dagu Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { ProjectFilter } from '@/components/ui/project-filter';
+import { NO_PROJECT, projectName } from '@/lib/projects';
 import {
   Column,
   ColumnFiltersState,
@@ -1028,7 +1030,13 @@ const defaultColumns = [
           rowLabels.some((label) => label.includes(searchValue));
         const matchesLabels =
           labelFilters.length === 0 ||
-          labelFilters.every((label) => rowLabels.includes(label));
+          labelFilters.every((label) =>
+            label === NO_PROJECT
+              ? !rowLabels.some(
+                  (item) => item === 'project' || item.startsWith('project=')
+                )
+              : rowLabels.includes(label)
+          );
 
         return matchesText && matchesLabels;
       }
@@ -1229,6 +1237,7 @@ function getDefaultSortOrder(field: string): string {
 }
 
 function WorkflowsEmptyState({
+  project,
   icon,
   heading,
   description,
@@ -1236,6 +1245,7 @@ function WorkflowsEmptyState({
   showAllButton,
   onShowAllWorkflows,
 }: {
+  project: string;
   icon: string;
   heading: string;
   description: string;
@@ -1258,7 +1268,7 @@ function WorkflowsEmptyState({
             <I18nText text={'Show all workflows'} />
           </Button>
         )}
-        <CreateDAGButton />
+        <CreateDAGButton project={project} />
       </div>
     </>
   );
@@ -1966,6 +1976,11 @@ function DAGTable({
             </Link>
           </Button>
 
+          <ProjectFilter
+            labels={searchLabels}
+            available={availableLabels}
+            onChange={handleSearchLabelsChange}
+          />
           {/* Label filter */}
           <I18nProps>
             <LabelCombobox
@@ -2317,6 +2332,7 @@ function DAGTable({
                 >
                   <div className="flex flex-col items-center justify-center py-8">
                     <WorkflowsEmptyState
+                      project={projectName(searchLabels)}
                       {...emptyState}
                       showAllButton={!isAllWorkflowsView}
                       onShowAllWorkflows={onShowAllWorkflows}
@@ -2474,6 +2490,7 @@ function DAGTable({
         ) : (
           <div className="flex flex-col items-center justify-center py-12 px-4 border rounded-md bg-card">
             <WorkflowsEmptyState
+              project={projectName(searchLabels)}
               {...emptyState}
               showAllButton={!isAllWorkflowsView}
               onShowAllWorkflows={onShowAllWorkflows}

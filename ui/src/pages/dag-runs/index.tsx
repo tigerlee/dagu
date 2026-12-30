@@ -1,6 +1,7 @@
 // Copyright The Dagu Authors
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { ProjectFilter } from '@/components/ui/project-filter';
 import { Layers, List, Search } from 'lucide-react';
 import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -1536,6 +1537,7 @@ function DAGRuns() {
                 onChange={updateBackfill}
                 className="w-[170px]"
               />
+              <ProjectFilter labels={selectedLabels} available={availableLabels} onChange={updateLabels} />
               {/* Labels filter */}
               <I18nProps>
                 <LabelCombobox

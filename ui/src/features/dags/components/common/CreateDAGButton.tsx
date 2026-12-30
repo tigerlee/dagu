@@ -3,6 +3,9 @@
  *
  * @module features/dags/components/common
  */
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { PROJECT_PATTERN, projectDAGSpec } from '@/lib/projects';
 import { Button } from '@/components/ui/button';
 import { useCanWrite } from '@/contexts/AuthContext';
 import { useRequestNamespace } from '@/contexts/NamespaceContext';
@@ -20,7 +23,15 @@ import { I18nText } from '@/i18n/I18nText';
  * and redirects to the DAG specification page after creation. A label
  * replaces the default "New" text.
  */
-function CreateDAGButton({ label }: { label?: string } = {}) {
+function CreateDAGButton({
+  label,
+  project = '',
+}: { label?: string; project?: string } = {}) {
+  const [chosenProject, setChosenProject] = React.useState(project);
+  const open = () => {
+    setChosenProject(project);
+    setIsOpen(true);
+  };
   const appBarContext = React.useContext(AppBarContext);
   const canWrite = useCanWrite();
   const client = useClient();
@@ -49,7 +60,10 @@ function CreateDAGButton({ label }: { label?: string } = {}) {
             remoteNode: appBarContext.selectedRemoteNode || 'local',
           },
         },
-        body: { name },
+        body: {
+          name,
+          spec: chosenProject ? projectDAGSpec(chosenProject) : undefined,
+        },
       });
 
       if (error) {
@@ -76,16 +90,12 @@ function CreateDAGButton({ label }: { label?: string } = {}) {
   return (
     <>
       {label ? (
-        <Button variant="primary" onClick={() => setIsOpen(true)}>
+        <Button variant="primary" onClick={open}>
           <I18nText text={label} />
         </Button>
       ) : (
         <I18nProps>
-          <Button
-            aria-label="Create new DAG"
-            variant="primary"
-            onClick={() => setIsOpen(true)}
-          >
+          <Button aria-label="Create new DAG" variant="primary" onClick={open}>
             <Plus className="h-4 w-4" />
             <I18nText text={'New'} />
           </Button>
@@ -99,6 +109,26 @@ function CreateDAGButton({ label }: { label?: string } = {}) {
         mode="create"
         isLoading={isLoading}
         externalError={error}
+        fields={
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="dag-project" className="text-right">
+              <I18nText text="Project" />
+            </Label>
+            <I18nProps>
+              <Input
+                id="dag-project"
+                className="col-span-3"
+                placeholder="Unassigned"
+                value={chosenProject}
+                onChange={(event) => setChosenProject(event.target.value)}
+                pattern={PROJECT_PATTERN}
+                maxLength={255}
+                disabled={isLoading}
+                title="Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens."
+              />
+            </I18nProps>
+          </div>
+        }
       />
     </>
   );

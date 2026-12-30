@@ -20,6 +20,12 @@ import { workerAdminMessages } from '@/features/workers/messages';
 import type { BaseStaticMessage, StaticMessage } from './en';
 
 export const baseFrench = {
+  'Edit project': 'Modifier le projet',
+  'Edit the project label in YAML for this workflow.': 'Modifiez le libellé du projet dans le YAML du workflow.',
+  'Project': 'Projet',
+  'All projects': 'Tous les projets',
+  'Unassigned': 'Sans projet',
+  'Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens.': 'Commencez par une lettre ou un chiffre. Les points, traits de soulignement, barres obliques et traits d’union sont autorisés.',
   'Plan & features': 'Offre et fonctionnalités',
   'Manage plan & features': 'Gérer l’offre et les fonctionnalités',
   'Checking license…': 'Vérification de la licence…',

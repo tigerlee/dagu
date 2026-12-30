@@ -20,6 +20,12 @@ import { workerAdminMessages } from '@/features/workers/messages';
 import type { BaseStaticMessage, StaticMessage } from './en';
 
 export const baseJapanese = {
+  'Edit project': 'プロジェクトを編集',
+  'Edit the project label in YAML for this workflow.': 'このワークフローの YAML でプロジェクトラベルを編集してください。',
+  'Project': 'プロジェクト',
+  'All projects': 'すべてのプロジェクト',
+  'Unassigned': '未割り当て',
+  'Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens.': '英数字で始め、英数字、ピリオド、アンダースコア、スラッシュ、ハイフンを使用してください。',
   'Plan & features': 'プランと機能',
   'Manage plan & features': 'プランと機能を管理',
   'Checking license…': 'ライセンスを確認中…',
