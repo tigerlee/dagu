@@ -20,6 +20,12 @@ import { workerAdminMessages } from '@/features/workers/messages';
 import type { BaseStaticMessage, StaticMessage } from './en';
 
 export const baseChinese = {
+  'Edit project': '修改项目',
+  'Edit the project label in YAML for this workflow.': '请在此工作流的 YAML 中修改项目标签。',
+  'Project': '项目',
+  'All projects': '所有项目',
+  'Unassigned': '未分配项目',
+  'Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens.': '以英文字母或数字开头，可包含字母、数字、点、下划线、斜杠和连字符。',
   'Plan & features': '套餐与功能',
   'Manage plan & features': '管理套餐与功能',
   'Checking license…': '正在检查许可证…',

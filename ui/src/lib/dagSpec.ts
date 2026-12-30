@@ -53,9 +53,12 @@ export function ensureWorkspaceLabelInDAGSpec(
   }
 }
 
-export function defaultDAGSpec(workspaceName: string): string {
+export function defaultDAGSpec(workspaceName: string, project = ''): string {
+  const labels = project
+    ? `labels: [${JSON.stringify('project=' + project)}]\n`
+    : '';
   return ensureWorkspaceLabelInDAGSpec(
-    `steps:\n  - name: hello\n    run: echo hello\n`,
+    `${labels}steps:\n  - name: hello\n    run: echo hello\n`,
     workspaceName
   );
 }

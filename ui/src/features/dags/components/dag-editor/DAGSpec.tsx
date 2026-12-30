@@ -20,6 +20,8 @@ import {
 } from '@/features/dags/components/step-details/PanelShell';
 import { getStoredDrawerWidth } from '@/features/dags/components/step-details/StepSideDrawer';
 import { cn } from '@/lib/utils';
+import { ProjectEditor } from './ProjectEditor';
+import { projectName } from '@/lib/projects';
 import { workspaceNameFromLabels } from '@/lib/workspace';
 import { AlertTriangle, FileCode, Save } from 'lucide-react';
 import React, { useEffect } from 'react';
@@ -2199,6 +2201,13 @@ function DAGSpec({
         refreshCallbackRef.current = props.refresh;
         const specActions = (
           <div className="flex items-center gap-2">
+            {editable && activeTab === 'parent' && (
+              <ProjectEditor
+                project={projectName(preview.dag?.labels ?? preview.dag?.tags ?? [])}
+                text={currentValue ?? serverSpec ?? ''}
+                apply={applyTextChange}
+              />
+            )}
             {/* A canvas that cannot save shows its issues button here. */}
             {!savingBlocked && issuesPopover}
             {!compactNotices && valueReferenceNotices.length > 0 && (

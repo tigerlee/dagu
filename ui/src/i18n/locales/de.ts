@@ -22,6 +22,12 @@ import type { BaseStaticMessage, StaticMessage } from './en';
 // German translation by Wolfgang Weinbrecht, with the help of Claude (Anthropic's AI).
 // Übersetzt von Wolfgang Weinbrecht mit Unterstützung durch Claude (KI von Anthropic).
 export const baseGerman = {
+  'Edit project': 'Projekt ändern',
+  'Edit the project label in YAML for this workflow.': 'Ändern Sie das Projektlabel im YAML dieses Workflows.',
+  'Project': 'Projekt',
+  'All projects': 'Alle Projekte',
+  'Unassigned': 'Nicht zugewiesen',
+  'Start with a letter or number. Use letters, numbers, dots, underscores, slashes or hyphens.': 'Mit Buchstabe oder Zahl beginnen. Buchstaben, Zahlen, Punkte, Unterstriche, Schrägstriche und Bindestriche sind erlaubt.',
   'Plan & features': 'Tarif & Funktionen',
   'Manage plan & features': 'Tarif & Funktionen verwalten',
   'Checking license…': 'Lizenz wird geprüft…',
